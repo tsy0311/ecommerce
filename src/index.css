@@ -1,0 +1,259 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE - 6IXTY8IGHT INSPIRED DESIGN】
+1. DESIGN PHILOSOPHY:
+   - Clean, minimalist e-commerce design inspired by 6IXTY8IGHT Malaysia
+   - Professional white background with high contrast black text
+   - Red accent colors for promotions, sales, and call-to-action elements
+   - Modern, clean typography for excellent readability
+   - Grid-based product layouts with clear pricing and product information
+
+2. TYPOGRAPHY:
+   - Sans (Inter): Clean, modern, highly readable font perfect for e-commerce
+   - Mono (Space Mono): Used for product codes, prices, and technical information
+
+3. COLOR SYSTEM:
+   - Primary: Clean red (#DC2626) for CTAs, promotions, and important actions
+   - Background: Pure white (#FFFFFF) for clean, professional appearance
+   - Text: High contrast black for excellent readability
+   - Accent: Subtle grays for secondary information and borders
+   - Success/Error: Standard semantic colors for user feedback
+
+4. USAGE GUIDE:
+   - Layout: Clean grid layouts for product catalogs
+   - Promotions: Use red backgrounds/text for sales and special offers
+   - Navigation: Clean, minimal navigation with clear hierarchy
+   - Product Cards: White cards with subtle shadows and clear product information
+==========================================================================
+*/
+
+:root {
+  /* Typography - 6IXTY8IGHT Style */
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: Space Mono, monospace;
+  
+  /* Radius - Clean and minimal */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens - 6IXTY8IGHT Inspired */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #dc2626;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f9fa;
+  --secondary-foreground: #374151;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #fef2f2;
+  --accent-foreground: #dc2626;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #ffffff;
+  --ring: #dc2626;
+  
+  /* Chart Tokens */
+  --chart-1: #dc2626;
+  --chart-2: #059669;
+  --chart-3: #2563eb;
+  --chart-4: #d97706;
+  --chart-5: #7c3aed;
+  
+  /* Sidebar Tokens */
+  --sidebar: #f9fafb;
+  --sidebar-foreground: #374151;
+  --sidebar-primary: #dc2626;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f4f6;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #dc2626;
+}
+
+.dark {
+  --background: #111827;
+  --foreground: #f9fafb;
+  --card: #1f2937;
+  --card-foreground: #f9fafb;
+  --popover: #1f2937;
+  --popover-foreground: #f9fafb;
+  --primary: #ef4444;
+  --primary-foreground: #ffffff;
+  --secondary: #374151;
+  --secondary-foreground: #f3f4f6;
+  --muted: #374151;
+  --muted-foreground: #9ca3af;
+  --accent: #374151;
+  --accent-foreground: #ef4444;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #374151;
+  --input: #374151;
+  --ring: #ef4444;
+  
+  /* Chart Tokens */
+  --chart-1: #ef4444;
+  --chart-2: #10b981;
+  --chart-3: #3b82f6;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
+  
+  /* Sidebar Tokens */
+  --sidebar: #0f172a;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #ef4444;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #ef4444;
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  /* 6IXTY8IGHT Inspired Components */
+  .promo-banner {
+    @apply bg-primary text-primary-foreground text-center py-2 px-4 text-sm font-medium;
+  }
+  
+  .product-card {
+    @apply bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-200;
+  }
+  
+  .product-card:hover {
+    @apply shadow-lg transform translate-y-[-2px];
+  }
+  
+  .price-tag {
+    @apply text-lg font-bold text-foreground;
+  }
+  
+  .sale-price {
+    @apply text-lg font-bold text-primary;
+  }
+  
+  .original-price {
+    @apply text-sm text-muted-foreground line-through;
+  }
+  
+  .category-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground;
+  }
+  
+  .age-badge {
+    @apply inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-accent text-accent-foreground;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-2 px-4 rounded transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary hover:bg-secondary/80 text-secondary-foreground font-medium py-2 px-4 rounded transition-colors;
+  }
+  
+  .nav-link {
+    @apply text-foreground hover:text-primary transition-colors font-medium;
+  }
+  
+  .nav-link.active {
+    @apply text-primary;
+  }
+}
