@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Upload, FileText, CheckCircle, AlertCircle, X, Loader2, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import * as XLSX from 'xlsx';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -59,55 +60,94 @@ export function ExcelUpload({ onUpload }: ExcelUploadProps) {
     }
   };
 
-  const simulateUpload = async () => {
+  const handleProcessImport = async () => {
     if (!file) return;
 
     setUploading(true);
     setProgress(0);
 
-    // Simulation of parsing and uploading to backend (Django)
-    // In a real implementation, you would use FormData to send 'file' to your Django API
     try {
-      for (let i = 0; i <= 100; i += 5) {
-        await new Promise((resolve) => setTimeout(resolve, 100));
-        setProgress(i);
-      }
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        try {
+          const data = e.target?.result;
+          const workbook = XLSX.read(data, { type: 'binary' });
+          const sheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[sheetName];
+          
+          // Convert to JSON
+          const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
+          
+          // Find the header row (looking for "名称" or "Name")
+          let headerRowIndex = -1;
+          for (let i = 0; i < Math.min(jsonData.length, 20); i++) {
+            if (jsonData[i].includes('名称') || jsonData[i].includes('Name')) {
+              headerRowIndex = i;
+              break;
+            }
+          }
 
-      // Generate mock products based on the file content (Simulated results)
-      const mockProducts: Product[] = [
-        {
-          id: `bulk-${Math.random().toString(36).substr(2, 9)}`,
-          name: 'STEM Robot Kit',
-          description: 'A comprehensive robotics kit for young engineers to learn coding and mechanics.',
-          price: 89.99,
-          category: 'STEM' as Category,
-          ageRange: '9-12 Years' as AgeRange,
-          image: 'https://images.unsplash.com/photo-1564429238817-393bd4286b2d?auto=format&fit=crop&q=80&w=800',
-          stock: 50,
-          rating: 4.8,
-          reviewsCount: 12,
-          isFeatured: true
-        },
-        {
-          id: `bulk-${Math.random().toString(36).substr(2, 9)}`,
-          name: 'Plush Panda Explorer',
-          description: 'Soft and cuddly panda with a miniature backpack for imaginative adventures.',
-          price: 24.50,
-          category: 'Plush' as Category,
-          ageRange: '0-2 Years' as AgeRange,
-          image: 'https://images.unsplash.com/photo-1598838909554-7ed3ccba096d?auto=format&fit=crop&q=80&w=800',
-          stock: 120,
-          rating: 4.5,
-          reviewsCount: 8
+          if (headerRowIndex === -1) {
+            throw new Error('Could not find product data header in Excel file.');
+          }
+
+          const headers = jsonData[headerRowIndex];
+          const nameIdx = headers.indexOf('名称') !== -1 ? headers.indexOf('名称') : headers.indexOf('Name');
+          const priceIdx = headers.indexOf('价格') !== -1 ? headers.indexOf('价格') : headers.indexOf('Price');
+          const stockIdx = headers.indexOf('数量') !== -1 ? headers.indexOf('数量') : headers.indexOf('Stock');
+          const idIdx = headers.indexOf('序号') !== -1 ? headers.indexOf('序号') : headers.indexOf('ID');
+          const specIdx = headers.indexOf('规格') !== -1 ? headers.indexOf('规格') : headers.indexOf('Specification');
+
+          const products: Product[] = [];
+          
+          for (let i = headerRowIndex + 1; i < jsonData.length; i++) {
+            const row = jsonData[i];
+            if (!row[nameIdx]) continue; // Skip empty rows
+
+            const price = parseFloat(row[priceIdx]) || 0;
+            const stock = parseInt(row[stockIdx]) || 0;
+            
+            products.push({
+              id: row[idIdx] || `item-${Math.random().toString(36).substr(2, 9)}`,
+              name: row[nameIdx],
+              description: `${row[nameIdx]} - ${row[specIdx] || ''}`,
+              price: price,
+              category: 'Educational' as Category, // Default category
+              ageRange: '3-5 Years' as AgeRange, // Default age range
+              image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800', // Default image
+              stock: stock,
+              rating: 4.5,
+              reviewsCount: 0,
+              specifications: {
+                "Specification": row[specIdx] || "Standard"
+              }
+            });
+
+            // Update progress
+            if (i % 10 === 0) {
+              setProgress(Math.round((i / jsonData.length) * 100));
+            }
+          }
+
+          onUpload(products);
+          setFile(null);
+          setUploading(false);
+          setProgress(0);
+        } catch (err: any) {
+          setError(err.message || 'Failed to parse Excel file.');
+          setUploading(false);
         }
-      ];
+      };
 
-      onUpload(mockProducts);
-      setFile(null);
-      setUploading(false);
-      setProgress(0);
+      reader.onerror = () => {
+        setError('Failed to read file.');
+        setUploading(false);
+      };
+
+      reader.readAsBinaryString(file);
     } catch (err) {
-      setError('Failed to process file. Please ensure the data format is correct.');
+      setError('An unexpected error occurred during processing.');
       setUploading(false);
     }
   };
@@ -187,7 +227,7 @@ export function ExcelUpload({ onUpload }: ExcelUploadProps) {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <Button onClick={simulateUpload} size="sm">
+              <Button onClick={handleProcessImport} size="sm">
                 Process Import
               </Button>
               <Button 
