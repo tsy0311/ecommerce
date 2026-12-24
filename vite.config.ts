@@ -209,7 +209,7 @@ function cdnPrefixImages(): Plugin {
 export default defineConfig(({ mode }) => {
   return {
     server: {
-      host: "::",
+      host: "localhost",
       port: 8080,
     },
     plugins: [
