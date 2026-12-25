@@ -25,3 +25,16 @@
 # 接入后端接口
 - 当需要新增接口或者操作 supabase 时，需要先在 src/api 新增对应 api 文件，并导出对应的数据类型，可以参考 src/demo.ts 文件，如果是 supabase 还需要做好实现
 - 前端与 supabase 做实现时，都需要完全按照数据类型进行实现，尽可能避免修改定好的数据类型，如果出现修改，需要检查所有引用该类型的文件
+
+### Local dependency-upgrade regression check
+
+Use Node `20.19+` on Node 20, or `22.12+` on newer supported Node releases. The production build and offline route smoke test can be reproduced without contacting application services:
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run lint
+npm run test:smoke
+```
+
+The smoke test starts an ephemeral loopback-only production preview, blocks external browser requests, checks catalog/product/cart navigation and the production admin route and route-messaging defaults. It does not issue a purchase, run a live backend, or test production deployment.

@@ -221,9 +221,9 @@ export default defineConfig(({ mode }) => {
     ].filter(Boolean),
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "./src"),
+        "@": path.resolve(import.meta.dirname, "./src"),
         // Proxy react-router-dom to our wrapper
-        "react-router-dom": path.resolve(__dirname, "./src/lib/react-router-dom-proxy.tsx"),
+        "react-router-dom": path.resolve(import.meta.dirname, "./src/lib/react-router-dom-proxy.tsx"),
         // Original react-router-dom under a different name
         "react-router-dom-original": "react-router-dom",
       },
