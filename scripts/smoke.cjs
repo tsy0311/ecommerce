@@ -40,9 +40,12 @@ async function main() {
     assert(target);
     await link.click();
     await page.waitForURL(origin + target);
+    const selectedName = (await page.locator('h1').innerText()).trim();
+    assert(selectedName, 'Selected product detail name');
     await page.getByRole('button', { name: 'Add to Cart', exact: true }).first().click();
     await page.goto(origin + '/cart');
     await page.getByRole('heading', { name: 'Order Summary' }).waitFor();
+    await page.getByRole('link', { name: selectedName, exact: true }).waitFor();
     await page.goto(origin + '/admin');
     await page.waitForURL(origin + '/');
     await page.getByRole('heading', { name: 'Premium Toys for Every Age' }).waitFor();

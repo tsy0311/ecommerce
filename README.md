@@ -34,6 +34,7 @@ Use Node `20.19+` on Node 20, or `22.12+` on newer supported Node releases. The 
 npm ci --ignore-scripts
 npx playwright install chromium
 npm run lint
+npm run typecheck
 npm run test:smoke
 ```
 
