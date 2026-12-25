@@ -213,6 +213,8 @@ function RouterBridge(): null {
 
 /** Wrap routers so the bridge lives inside router context, with zero app changes. */
 // Make children mount before <RouterBridge/>, so <Routes/> effect runs first.
+// Preserve synchronous navigation with React 18; Router 7 default transitions
+// update the URL without committing the route in this application.
 function withBridge(children: React.ReactNode) {
   return (
     <>
@@ -223,13 +225,13 @@ function withBridge(children: React.ReactNode) {
 }
 
 export function HashRouter(props: React.ComponentProps<typeof RRD.HashRouter>) {
-  return <RRD.HashRouter {...props}>{withBridge(props.children)}</RRD.HashRouter>;
+  return <RRD.HashRouter useTransitions={false} {...props}>{withBridge(props.children)}</RRD.HashRouter>;
 }
 
 export function BrowserRouter(props: React.ComponentProps<typeof RRD.BrowserRouter>) {
-  return <RRD.BrowserRouter {...props}>{withBridge(props.children)}</RRD.BrowserRouter>;
+  return <RRD.BrowserRouter useTransitions={false} {...props}>{withBridge(props.children)}</RRD.BrowserRouter>;
 }
 
 export function MemoryRouter(props: React.ComponentProps<typeof RRD.MemoryRouter>) {
-  return <RRD.MemoryRouter {...props}>{withBridge(props.children)}</RRD.MemoryRouter>;
+  return <RRD.MemoryRouter useTransitions={false} {...props}>{withBridge(props.children)}</RRD.MemoryRouter>;
 }

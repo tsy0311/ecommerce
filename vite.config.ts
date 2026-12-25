@@ -14,8 +14,8 @@ import * as t from '@babel/types';
 
 
 // CJS/ESM interop for Babel libs
-const traverse: typeof _traverse.default = ( (_traverse as any).default ?? _traverse ) as any;
-const generate: typeof _generate.default = ( (_generate as any).default ?? _generate ) as any;
+const traverse: typeof _traverse = (_traverse as unknown as { default?: typeof _traverse }).default ?? _traverse;
+const generate: typeof _generate = (_generate as unknown as { default?: typeof _generate }).default ?? _generate;
 
 function cdnPrefixImages(): Plugin {
   const DEBUG = process.env.CDN_IMG_DEBUG === '1';
@@ -221,9 +221,9 @@ export default defineConfig(({ mode }) => {
     ].filter(Boolean),
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "./src"),
+        "@": path.resolve(import.meta.dirname, "./src"),
         // Proxy react-router-dom to our wrapper
-        "react-router-dom": path.resolve(__dirname, "./src/lib/react-router-dom-proxy.tsx"),
+        "react-router-dom": path.resolve(import.meta.dirname, "./src/lib/react-router-dom-proxy.tsx"),
         // Original react-router-dom under a different name
         "react-router-dom-original": "react-router-dom",
       },
