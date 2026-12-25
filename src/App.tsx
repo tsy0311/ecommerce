@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +15,11 @@ import Admin from "@/pages/Admin";
  * Toy Store E-commerce Platform - 2026 Edition
  * Root application component managing routing, global state providers, and layout.
  */
+
+// Admin UI is client-only and has no server-side authorization. Expose it only
+// in development or when explicitly enabled at build time.
+const ADMIN_ENABLED =
+  import.meta.env.DEV || import.meta.env.VITE_ENABLE_ADMIN === "true";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,7 +64,13 @@ export default function App() {
               {/* Admin Dashboard: Excel Bulk Upload and Management */}
               <Route 
                 path={ROUTE_PATHS.ADMIN} 
-                element={<Admin />} 
+                element={
+                  ADMIN_ENABLED ? (
+                    <Admin />
+                  ) : (
+                    <Navigate to={ROUTE_PATHS.HOME} replace />
+                  )
+                } 
               />
 
               {/* Fallback Route: Redirect to Home for unmatched paths */}

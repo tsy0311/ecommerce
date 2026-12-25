@@ -17,6 +17,8 @@ interface ExcelUploadProps {
   onUpload: (products: Product[]) => void;
 }
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
 export function ExcelUpload({ onUpload }: ExcelUploadProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -48,6 +50,11 @@ export function ExcelUpload({ onUpload }: ExcelUploadProps) {
     
     if (!validExtensions.includes(fileExtension)) {
       setError('Please upload a valid Excel or CSV file (.xlsx, .xls, .csv)');
+      return;
+    }
+
+    if (selectedFile.size > MAX_UPLOAD_BYTES) {
+      setError('File is too large (maximum 5 MB)');
       return;
     }
 
