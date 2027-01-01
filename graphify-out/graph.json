@@ -1,0 +1,709 @@
+{
+  "directed": true,
+  "graph": {
+    "schema_version": 1
+  },
+  "links": [
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L33",
+      "target": "src_app_app"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
+      "target": "src_app_queryclient"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L7",
+      "target": "src_components_layout"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L7",
+      "target": "src_components_layout_layout"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L12",
+      "target": "src_pages_admin"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L12",
+      "target": "src_pages_admin_admin"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L11",
+      "target": "src_pages_cart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L11",
+      "target": "src_pages_cart_cart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L8",
+      "target": "src_pages_home"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L8",
+      "target": "src_pages_home_home"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L10",
+      "target": "src_pages_productdetail"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L10",
+      "target": "src_pages_productdetail_productdetail"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L9",
+      "target": "src_pages_products"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L9",
+      "target": "src_pages_products_products"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_app_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L38",
+      "target": "src_components_layout_layout"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_app_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L69",
+      "target": "src_pages_admin_admin"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_app_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L61",
+      "target": "src_pages_cart_cart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_app_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L43",
+      "target": "src_pages_home_home"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_app_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L55",
+      "target": "src_pages_productdetail_productdetail"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_app_app",
+      "source_file": "src/App.tsx",
+      "source_location": "L49",
+      "target": "src_pages_products_products"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_cartdrawer",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L13",
+      "target": "src_components_cartdrawer_cartdrawer"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_cartdrawer",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L8",
+      "target": "src_components_cartdrawer_cartdrawerprops"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_components_cartdrawer",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L6",
+      "target": "src_hooks_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_components_cartdrawer",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L6",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_components_cartdrawer_cartdrawer",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L14",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_excelupload",
+      "source_file": "src/components/ExcelUpload.tsx",
+      "source_location": "L22",
+      "target": "src_components_excelupload_excelupload"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_excelupload",
+      "source_file": "src/components/ExcelUpload.tsx",
+      "source_location": "L16",
+      "target": "src_components_excelupload_exceluploadprops"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_layout",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L24",
+      "target": "src_components_layout_layout"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_layout",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L20",
+      "target": "src_components_layout_layoutprops"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_components_layout",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L17",
+      "target": "src_hooks_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_components_layout",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L17",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_components_layout_layout",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L27",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_productcard",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L11",
+      "target": "src_components_productcard_productcard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_components_productcard",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L7",
+      "target": "src_components_productcard_productcardprops"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_components_productcard",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L5",
+      "target": "src_hooks_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_components_productcard",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L5",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_components_productcard_productcard",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L12",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_hooks_usecart",
+      "source_file": "src/hooks/useCart.ts",
+      "source_location": "L6",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_pages_admin",
+      "source_file": "src/pages/Admin.tsx",
+      "source_location": "L25",
+      "target": "src_components_excelupload"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_pages_admin",
+      "source_file": "src/pages/Admin.tsx",
+      "source_location": "L25",
+      "target": "src_components_excelupload_excelupload"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_admin",
+      "source_file": "src/pages/Admin.tsx",
+      "source_location": "L47",
+      "target": "src_pages_admin_admin"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_pages_admin_admin",
+      "source_file": "src/pages/Admin.tsx",
+      "source_location": "L258",
+      "target": "src_components_excelupload_excelupload"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_pages_cart",
+      "source_file": "src/pages/Cart.tsx",
+      "source_location": "L20",
+      "target": "src_hooks_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_pages_cart",
+      "source_file": "src/pages/Cart.tsx",
+      "source_location": "L20",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_cart",
+      "source_file": "src/pages/Cart.tsx",
+      "source_location": "L27",
+      "target": "src_pages_cart_cart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_pages_cart_cart",
+      "source_file": "src/pages/Cart.tsx",
+      "source_location": "L35",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_pages_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L7",
+      "target": "src_components_productcard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_pages_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L7",
+      "target": "src_components_productcard_productcard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L15",
+      "target": "src_pages_home_fadeinup"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L28",
+      "target": "src_pages_home_home"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L10",
+      "target": "src_pages_home_springpresets"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L20",
+      "target": "src_pages_home_staggercontainer"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_pages_home_home",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L135",
+      "target": "src_components_productcard_productcard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_pages_productdetail",
+      "source_file": "src/pages/ProductDetail.tsx",
+      "source_location": "L23",
+      "target": "src_hooks_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_pages_productdetail",
+      "source_file": "src/pages/ProductDetail.tsx",
+      "source_location": "L23",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_productdetail",
+      "source_file": "src/pages/ProductDetail.tsx",
+      "source_location": "L29",
+      "target": "src_pages_productdetail_productdetail"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_pages_productdetail_productdetail",
+      "source_file": "src/pages/ProductDetail.tsx",
+      "source_location": "L32",
+      "target": "src_hooks_usecart_usecart"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "src_pages_products",
+      "source_file": "src/pages/Products.tsx",
+      "source_location": "L12",
+      "target": "src_components_productcard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "src_pages_products",
+      "source_file": "src/pages/Products.tsx",
+      "source_location": "L12",
+      "target": "src_components_productcard_productcard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "src_pages_products",
+      "source_file": "src/pages/Products.tsx",
+      "source_location": "L24",
+      "target": "src_pages_products_products"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "src_pages_products_products",
+      "source_file": "src/pages/Products.tsx",
+      "source_location": "L162",
+      "target": "src_components_productcard_productcard"
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "file_type": "code",
+      "id": "src_app",
+      "label": "App.tsx",
+      "source_file": "src/App.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_app_app",
+      "label": "App()",
+      "source_file": "src/App.tsx",
+      "source_location": "L33"
+    },
+    {
+      "file_type": "code",
+      "id": "src_app_queryclient",
+      "label": "queryClient",
+      "source_file": "src/App.tsx",
+      "source_location": "L24"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_cartdrawer",
+      "label": "CartDrawer.tsx",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_cartdrawer_cartdrawer",
+      "label": "CartDrawer()",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L13"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_cartdrawer_cartdrawerprops",
+      "label": "CartDrawerProps",
+      "source_file": "src/components/CartDrawer.tsx",
+      "source_location": "L8"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_excelupload",
+      "label": "ExcelUpload.tsx",
+      "source_file": "src/components/ExcelUpload.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_excelupload_excelupload",
+      "label": "ExcelUpload()",
+      "source_file": "src/components/ExcelUpload.tsx",
+      "source_location": "L22"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_excelupload_exceluploadprops",
+      "label": "ExcelUploadProps",
+      "source_file": "src/components/ExcelUpload.tsx",
+      "source_location": "L16"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_layout",
+      "label": "Layout.tsx",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_layout_layout",
+      "label": "Layout()",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L24"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_layout_layoutprops",
+      "label": "LayoutProps",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L20"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_productcard",
+      "label": "ProductCard.tsx",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_productcard_productcard",
+      "label": "ProductCard()",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L11"
+    },
+    {
+      "file_type": "code",
+      "id": "src_components_productcard_productcardprops",
+      "label": "ProductCardProps",
+      "source_file": "src/components/ProductCard.tsx",
+      "source_location": "L7"
+    },
+    {
+      "file_type": "code",
+      "id": "src_hooks_usecart",
+      "label": "useCart.ts",
+      "source_file": "src/hooks/useCart.ts",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_hooks_usecart_usecart",
+      "label": "useCart()",
+      "source_file": "src/hooks/useCart.ts",
+      "source_location": "L6"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_admin",
+      "label": "Admin.tsx",
+      "source_file": "src/pages/Admin.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_admin_admin",
+      "label": "Admin()",
+      "source_file": "src/pages/Admin.tsx",
+      "source_location": "L47"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_cart",
+      "label": "Cart.tsx",
+      "source_file": "src/pages/Cart.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_cart_cart",
+      "label": "Cart()",
+      "source_file": "src/pages/Cart.tsx",
+      "source_location": "L27"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_home",
+      "label": "Home.tsx",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_home_fadeinup",
+      "label": "fadeInUp",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L15"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_home_home",
+      "label": "Home()",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L28"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_home_springpresets",
+      "label": "springPresets",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L10"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_home_staggercontainer",
+      "label": "staggerContainer",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L20"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_productdetail",
+      "label": "ProductDetail.tsx",
+      "source_file": "src/pages/ProductDetail.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_productdetail_productdetail",
+      "label": "ProductDetail()",
+      "source_file": "src/pages/ProductDetail.tsx",
+      "source_location": "L29"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_products",
+      "label": "Products.tsx",
+      "source_file": "src/pages/Products.tsx",
+      "source_location": "L1"
+    },
+    {
+      "file_type": "code",
+      "id": "src_pages_products_products",
+      "label": "Products()",
+      "source_file": "src/pages/Products.tsx",
+      "source_location": "L24"
+    }
+  ]
+}
